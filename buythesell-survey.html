@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuyTheSell — AI Readiness Survey | YourAIConsultant</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2744;
+    --navy-mid: #1a3a5c;
+    --blue: #1e6bb8;
+    --blue-light: #3b8fd4;
+    --gold: #c9a84c;
+    --gold-light: #e8c96d;
+    --cream: #f8f5f0;
+    --off-white: #fdfcfa;
+    --text: #1a1a2e;
+    --muted: #6b7a8d;
+    --border: #d0dae8;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--text); min-height:100vh; }
+
+  .topbar {
+    background:#fff; border-bottom:1px solid var(--border);
+    padding:12px 40px; display:flex; align-items:center; justify-content:space-between;
+    position:sticky; top:0; z-index:100; box-shadow:0 1px 4px rgba(0,0,0,.05);
+  }
+  .topbar-brand { display:flex; align-items:center; gap:10px; }
+  .topbar-avatar {
+    width:34px; height:34px; border-radius:50%;
+    background:linear-gradient(135deg, var(--navy), var(--blue));
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:700; font-size:13px;
+  }
+  .topbar-name { font-size:13px; font-weight:600; color:var(--navy); line-height:1.2; }
+  .topbar-sub { font-size:10.5px; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; }
+  .topbar-right { font-size:11.5px; color:var(--muted); display:flex; align-items:center; gap:6px; }
+  .topbar-right a { color:var(--blue); text-decoration:none; font-weight:500; }
+
+  .hero {
+    background:var(--navy);
+    background-image: radial-gradient(ellipse 80% 60% at 70% -10%, #1a4a80 0%, transparent 60%),
+                      radial-gradient(ellipse 50% 40% at 10% 110%, #0a1f3a 0%, transparent 50%);
+    padding:52px 40px 0; position:relative; overflow:hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background-image:
+      repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,.022) 39px,rgba(255,255,255,.022) 40px),
+      repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,.022) 39px,rgba(255,255,255,.022) 40px);
+  }
+  .hero-inner { max-width:760px; margin:0 auto; position:relative; }
+  .hero-tag {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(201,168,76,.14); border:1px solid rgba(201,168,76,.32);
+    color:var(--gold-light); font-size:11px; font-weight:600; letter-spacing:.12em;
+    text-transform:uppercase; padding:5px 14px; border-radius:2px; margin-bottom:20px;
+  }
+  .hero-tag::before { content:''; width:5px; height:5px; background:var(--gold); border-radius:50%; }
+  .hero h1 { font-family:'DM Serif Display',serif; font-size:clamp(26px,5vw,40px); color:#fff; line-height:1.15; margin-bottom:14px; letter-spacing:-.02em; }
+  .hero h1 em { color:var(--gold-light); font-style:italic; }
+  .hero-desc { color:rgba(255,255,255,.6); font-size:15px; line-height:1.7; max-width:560px; }
+  .hero-meta { display:flex; gap:22px; margin-top:24px; flex-wrap:wrap; padding-bottom:32px; }
+  .hero-meta-item { display:flex; align-items:center; gap:7px; color:rgba(255,255,255,.42); font-size:12px; }
+
+  .consultant-strip {
+    max-width:760px; margin:0 auto; position:relative; z-index:1;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    padding:14px 0;
+    border-top:1px solid rgba(255,255,255,.1);
+  }
+  .cs-left { display:flex; align-items:center; gap:10px; }
+  .cs-avatar {
+    width:32px; height:32px; border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    display:flex; align-items:center; justify-content:center;
+    color:var(--navy); font-weight:800; font-size:13px;
+  }
+  .cs-name { font-size:13px; color:rgba(255,255,255,.85); font-weight:500; }
+  .cs-role { font-size:10.5px; color:rgba(255,255,255,.38); letter-spacing:.04em; }
+  .cs-link {
+    font-size:11.5px; color:var(--gold-light); text-decoration:none;
+    border:1px solid rgba(201,168,76,.28); padding:4px 13px; border-radius:20px; transition:all .2s;
+  }
+  .cs-link:hover { background:rgba(201,168,76,.12); }
+
+  .progress-wrap { background:var(--navy-mid); padding:0 40px; }
+  .progress-inner { max-width:760px; margin:0 auto; }
+  .progress-bar-track { height:3px; background:rgba(255,255,255,.1); }
+  .progress-bar-fill { height:3px; background:var(--gold); width:0%; transition:width .5s cubic-bezier(.4,0,.2,1); }
+  .progress-labels { display:flex; justify-content:space-between; padding:9px 0 0; }
+  .progress-label { font-size:11px; color:rgba(255,255,255,.3); letter-spacing:.04em; cursor:pointer; transition:color .2s; padding-bottom:10px; }
+  .progress-label.active { color:var(--gold-light); font-weight:500; }
+  .progress-label.done { color:rgba(255,255,255,.5); }
+
+  .form-outer { max-width:760px; margin:0 auto; padding:0 40px 80px; }
+  .section { display:none; animation:fadeUp .38s ease forwards; }
+  .section.active { display:block; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  .section-header { padding:36px 0 28px; border-bottom:1px solid var(--border); margin-bottom:32px; }
+  .section-number { font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); margin-bottom:6px; }
+  .section-title { font-family:'DM Serif Display',serif; font-size:24px; color:var(--navy); letter-spacing:-.02em; }
+  .section-desc { font-size:14px; color:var(--muted); margin-top:6px; line-height:1.6; }
+  .section-note { background:#eff6ff; border-left:3px solid var(--blue); padding:11px 15px; border-radius:0 6px 6px 0; font-size:13px; color:#1e4d8a; margin-top:16px; line-height:1.6; }
+
+  .question { margin-bottom:28px; }
+  .q-label { display:block; font-size:14px; font-weight:500; color:var(--navy); margin-bottom:10px; line-height:1.5; }
+  .q-num { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; background:var(--navy); color:#fff; font-size:11px; font-weight:600; border-radius:50%; margin-right:7px; flex-shrink:0; vertical-align:middle; }
+
+  textarea, input[type="text"] {
+    width:100%; border:1.5px solid var(--border); border-radius:8px;
+    padding:12px 15px; font-family:'DM Sans',sans-serif; font-size:14px;
+    color:var(--text); background:var(--off-white); transition:border-color .2s,box-shadow .2s; line-height:1.6;
+  }
+  textarea { min-height:92px; resize:vertical; }
+  textarea:focus, input:focus { outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(30,107,184,.1); }
+  textarea::placeholder, input::placeholder { color:#b8c4d0; }
+
+  .options-grid { display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); }
+  .options-grid.cols-2 { grid-template-columns:1fr 1fr; }
+  .opt-item { display:flex; align-items:flex-start; gap:9px; border:1.5px solid var(--border); border-radius:8px; padding:11px 12px; cursor:pointer; background:var(--off-white); transition:border-color .18s,background .18s; }
+  .opt-item:hover { border-color:var(--blue-light); background:#f0f7ff; }
+  .opt-item input { display:none; }
+  .opt-item.selected { border-color:var(--blue); background:#eff6ff; }
+  .opt-check { width:18px; height:18px; border:2px solid var(--border); border-radius:4px; flex-shrink:0; margin-top:1px; display:flex; align-items:center; justify-content:center; transition:all .14s; }
+  .opt-item.selected .opt-check { background:var(--blue); border-color:var(--blue); }
+  .opt-check::after { content:''; display:none; width:5px; height:9px; border:2px solid #fff; border-top:none; border-left:none; transform:rotate(45deg) translate(-1px,-1px); }
+  .opt-item.selected .opt-check::after { display:block; }
+  .opt-radio .opt-check { border-radius:50%; }
+  .opt-radio.selected .opt-check::after { width:7px; height:7px; background:#fff; border:none; border-radius:50%; transform:none; }
+  .opt-label { font-size:13.5px; color:var(--text); line-height:1.4; }
+
+  .rating-row { display:grid; gap:6px; grid-template-columns:repeat(5,1fr); }
+  .rating-item { border:1.5px solid var(--border); border-radius:8px; padding:11px 6px; cursor:pointer; text-align:center; background:var(--off-white); transition:all .14s; display:flex; flex-direction:column; gap:3px; }
+  .r-num { font-family:'DM Serif Display',serif; font-size:21px; color:var(--navy); }
+  .r-label { font-size:10px; color:var(--muted); line-height:1.3; }
+  .rating-item.selected { border-color:var(--blue); background:#eff6ff; }
+  .rating-item.selected .r-num { color:var(--blue); }
+  .rating-item.selected .r-label { color:var(--blue); }
+  .rating-item:hover:not(.selected) { border-color:var(--blue-light); }
+
+  .rank-list { display:flex; flex-direction:column; gap:7px; }
+  .rank-item { display:flex; align-items:center; gap:11px; border:1.5px solid var(--border); border-radius:8px; padding:11px 14px; background:var(--off-white); cursor:grab; transition:box-shadow .18s; user-select:none; }
+  .rank-item:hover { box-shadow:0 2px 10px rgba(0,0,0,.07); }
+  .rank-item.dragging { opacity:.4; }
+  .rank-handle { color:#b0bac8; font-size:14px; }
+  .rank-badge { min-width:24px; height:24px; background:var(--navy); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0; }
+  .rank-text { font-size:13px; color:var(--text); line-height:1.4; }
+
+  .nav-row { display:flex; justify-content:space-between; align-items:center; padding:26px 0 0; border-top:1px solid var(--border); margin-top:8px; }
+  .btn { display:inline-flex; align-items:center; gap:7px; padding:12px 24px; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:14px; font-weight:600; cursor:pointer; border:none; transition:all .18s; }
+  .btn-primary { background:var(--navy); color:#fff; }
+  .btn-primary:hover { background:var(--blue); transform:translateY(-1px); box-shadow:0 4px 14px rgba(30,107,184,.28); }
+  .btn-secondary { background:transparent; color:var(--muted); border:1.5px solid var(--border); }
+  .btn-secondary:hover { border-color:var(--navy); color:var(--navy); }
+  .btn-gold { background:var(--gold); color:var(--navy); font-weight:700; }
+  .btn-gold:hover { background:var(--gold-light); transform:translateY(-1px); box-shadow:0 4px 14px rgba(201,168,76,.38); }
+
+  #success-screen { display:none; text-align:center; padding:70px 40px; max-width:500px; margin:0 auto; }
+  .success-icon { width:66px; height:66px; background:#e6f4ee; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 24px; font-size:28px; }
+  #success-screen h2 { font-family:'DM Serif Display',serif; font-size:27px; color:var(--navy); margin-bottom:12px; }
+  #success-screen p { font-size:15px; color:var(--muted); line-height:1.75; }
+  .success-brand { margin-top:26px; padding-top:20px; border-top:1px solid var(--border); font-size:12.5px; color:var(--muted); }
+  .success-brand a { color:var(--blue); text-decoration:none; font-weight:500; }
+
+  #dashboard-btn-wrap { text-align:center; padding:14px 40px 26px; border-top:1px solid var(--border); margin-top:32px; display:none; }
+  #dashboard-screen { display:none; padding:40px; max-width:900px; margin:0 auto; }
+  .dash-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:10px; }
+  .dash-title { font-family:'DM Serif Display',serif; font-size:23px; color:var(--navy); }
+  .dash-count { background:var(--navy); color:#fff; padding:5px 14px; border-radius:20px; font-size:13px; font-weight:600; }
+  .resp-card { background:#fff; border:1.5px solid var(--border); border-radius:12px; padding:20px; margin-bottom:16px; box-shadow:0 1px 5px rgba(0,0,0,.04); }
+  .resp-card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+  .resp-name { font-weight:600; color:var(--navy); font-size:15px; }
+  .resp-time { font-size:12px; color:var(--muted); }
+  .resp-field { margin-bottom:8px; }
+  .resp-field-label { font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:2px; }
+  .resp-field-value { font-size:13px; color:var(--text); line-height:1.5; }
+  .resp-tag { display:inline-block; background:#eff6ff; color:var(--blue); font-size:11px; padding:2px 9px; border-radius:20px; margin:2px; }
+
+  .site-footer { background:var(--navy); color:rgba(255,255,255,.38); text-align:center; padding:22px 40px; font-size:12px; margin-top:56px; border-top:1px solid rgba(255,255,255,.07); }
+  .site-footer a { color:var(--gold-light); text-decoration:none; }
+
+  @media(max-width:600px){
+    .hero,.form-outer,.progress-wrap{ padding-left:20px; padding-right:20px; }
+    .topbar{ padding:10px 20px; }
+    .rating-row{ grid-template-columns:repeat(3,1fr); }
+    .options-grid.cols-2{ grid-template-columns:1fr; }
+    #dashboard-screen{ padding:20px; }
+    .consultant-strip{ padding:12px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-avatar">D</div>
+    <div>
+      <div class="topbar-name">Deepshikha</div>
+      <div class="topbar-sub">Your AI Consultant</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Confidential &nbsp;·&nbsp;
+    <a href="https://youraiconsultant.replit.app" target="_blank">youraiconsultant.replit.app</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">AI Strategy Session · BuyTheSell</div>
+    <h1>AI Readiness Survey<br><em>for BuyTheSell</em></h1>
+    <p class="hero-desc">Help us tailor your AI training session. Your answers shape the agenda and ensure we focus on what matters most to your team. Takes approximately 8–10 minutes.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Strictly confidential
+      </div>
+      <div class="hero-meta-item">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+        5 sections · 27 questions
+      </div>
+      <div class="hero-meta-item">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        ~8–10 minutes
+      </div>
+    </div>
+    <div class="consultant-strip">
+      <div class="cs-left">
+        <div class="cs-avatar">D</div>
+        <div>
+          <div class="cs-name">Deepshikha</div>
+          <div class="cs-role">Your AI Consultant</div>
+        </div>
+      </div>
+      <a class="cs-link" href="https://youraiconsultant.replit.app" target="_blank">youraiconsultant.replit.app ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-bar-track"><div class="progress-bar-fill" id="progress-fill"></div></div>
+    <div class="progress-labels">
+      <span class="progress-label active" onclick="goSection(0)">About You</span>
+      <span class="progress-label" onclick="goSection(1)">Workflows</span>
+      <span class="progress-label" onclick="goSection(2)">Tools</span>
+      <span class="progress-label" onclick="goSection(3)">Compliance</span>
+      <span class="progress-label" onclick="goSection(4)">Goals</span>
+    </div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="form-outer" id="form-area">
+
+  <!-- S1: About You -->
+  <div class="section active" id="sec-0">
+    <div class="section-header">
+      <div class="section-number">Section 1 of 5</div>
+      <div class="section-title">About You</div>
+      <div class="section-desc">Help us understand who you are and your role at BuyTheSell.</div>
+    </div>
+    <div class="question"><label class="q-label"><span class="q-num">1</span>Your full name</label><input type="text" id="q1" placeholder="e.g. Jane Smith"></div>
+    <div class="question"><label class="q-label"><span class="q-num">2</span>Your job title</label><input type="text" id="q2" placeholder="e.g. Chief Operating Officer"></div>
+    <div class="question">
+      <label class="q-label"><span class="q-num">3</span>Which office are you based in?</label>
+      <div class="options-grid cols-2" data-q="q3" data-type="radio">
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">New York</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">London</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Singapore</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Budapest</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Other / Remote</span></div>
+      </div>
+    </div>
+    <div class="question">
+      <label class="q-label"><span class="q-num">4</span>How long have you been at BuyTheSell?</label>
+      <div class="options-grid cols-2" data-q="q4" data-type="radio">
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Less than 1 year</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">1–2 years</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">3–5 years</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">5+ years</span></div>
+      </div>
+    </div>
+    <div class="question">
+      <label class="q-label"><span class="q-num">5</span>Primary responsibilities — select all that apply</label>
+      <div class="options-grid" data-q="q5" data-type="checkbox">
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Operations</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Client Management</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Product / Tech</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Sales</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Compliance / Legal</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Finance</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">People / HR</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Other</span></div>
+      </div>
+    </div>
+    <div class="nav-row"><span></span><button class="btn btn-primary" onclick="goSection(1)">Next: Workflows →</button></div>
+  </div>
+
+  <!-- S2: Workflows -->
+  <div class="section" id="sec-1">
+    <div class="section-header">
+      <div class="section-number">Section 2 of 5</div>
+      <div class="section-title">Workflows & Pain Points</div>
+      <div class="section-desc">The most important section. Be as specific as possible — your answers directly shape the training agenda.</div>
+    </div>
+    <div class="question"><label class="q-label"><span class="q-num">6</span>What are the TOP 3 most time-consuming tasks your team does daily or weekly?</label><textarea id="q6" placeholder="1. &#10;2. &#10;3."></textarea></div>
+    <div class="question"><label class="q-label"><span class="q-num">7</span>Which tasks feel repetitive but still require a human today?</label><textarea id="q7" placeholder="Describe tasks and why they still need manual input..."></textarea></div>
+    <div class="question"><label class="q-label"><span class="q-num">8</span>Are there tasks that depend heavily on 1–2 specific people's knowledge?</label><textarea id="q8" placeholder="e.g. client relationship history, event configuration logic, compliance edge cases..."></textarea></div>
+    <div class="question">
+      <label class="q-label"><span class="q-num">9</span>What happens when a key person is unavailable?</label>
+      <div class="options-grid cols-2" data-q="q9" data-type="radio">
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Work slows significantly</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Work stops entirely</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Someone else covers (imperfectly)</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">We have solid backups / docs</span></div>
+      </div>
+    </div>
+    <div class="question">
+      <label class="q-label"><span class="q-num">10</span>How does your team currently document processes and institutional knowledge?</label>
+      <div class="options-grid" data-q="q10" data-type="checkbox">
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">We don't really document</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Email trails</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Shared drives (Word / PDF)</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Notion / Confluence</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Word / Excel docs</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Verbal / memory only</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Ticketing system</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Other</span></div>
+      </div>
+    </div>
+    <div class="question"><label class="q-label"><span class="q-num">11</span>Where's the biggest gap between what AI could do vs. what you do manually today?</label><textarea id="q11" placeholder="Be specific — this helps us focus the session on real impact areas..."></textarea></div>
+    <div class="nav-row"><button class="btn btn-secondary" onclick="goSection(0)">← Back</button><button class="btn btn-primary" onclick="goSection(2)">Next: Tools →</button></div>
+  </div>
+
+  <!-- S3: Tools -->
+  <div class="section" id="sec-2">
+    <div class="section-header">
+      <div class="section-number">Section 3 of 5</div>
+      <div class="section-title">Tools & Technology</div>
+      <div class="section-desc">Understanding your current tech stack helps us recommend tools that actually fit your environment.</div>
+    </div>
+    <div class="question">
+      <label class="q-label"><span class="q-num">12</span>What tools does your team use regularly? — select all that apply</label>
+      <div class="options-grid" data-q="q12" data-type="checkbox">
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Microsoft 365</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Google Workspace</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Slack</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Salesforce / CRM</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Jira / Confluence</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Excel / Google Sheets</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Zoom / Teams</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Internal BTS Platform</span></div>
+      </div>
+    </div>
+    <div class="question"><label class="q-label"><span class="q-num">13</span>Any other tools not listed above?</label><input type="text" id="q13" placeholder="e.g. Notion, Cvent, Dealogic, custom internal tools..."></div>
+    <div class="question">
+      <label class="q-label"><span class="q-num">14</span>Have you or your team tried any AI tools before?</label>
+      <div class="options-grid cols-2" data-q="q14" data-type="radio">
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">No, never</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Yes — personally</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Yes — team-wide</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Explored but not adopted</span></div>
+      </div>
+    </div>
+    <div class="question"><label class="q-label"><span class="q-num">15</span>If yes — which tools and what was the outcome?</label><textarea id="q15" placeholder="e.g. Tried ChatGPT for email drafting — team found it useful but worried about data privacy..."></textarea></div>
+    <div class="question">
+      <label class="q-label"><span class="q-num">16</span>Rate your team's overall comfort level with new technology (1 = Very Low, 5 = Very High)</label>
+      <div class="rating-row" data-q="q16" data-type="rating">
+        <div class="rating-item" data-val="1"><div class="r-num">1</div><div class="r-label">Very Low</div></div>
+        <div class="rating-item" data-val="2"><div class="r-num">2</div><div class="r-label">Low</div></div>
+        <div class="rating-item" data-val="3"><div class="r-num">3</div><div class="r-label">Moderate</div></div>
+        <div class="rating-item" data-val="4"><div class="r-num">4</div><div class="r-label">High</div></div>
+        <div class="rating-item" data-val="5"><div class="r-num">5</div><div class="r-label">Very High</div></div>
+      </div>
+    </div>
+    <div class="nav-row"><button class="btn btn-secondary" onclick="goSection(1)">← Back</button><button class="btn btn-primary" onclick="goSection(3)">Next: Compliance →</button></div>
+  </div>
+
+  <!-- S4: Compliance -->
+  <div class="section" id="sec-3">
+    <div class="section-header">
+      <div class="section-number">Section 4 of 5</div>
+      <div class="section-title">Data, Security & Compliance</div>
+      <div class="section-desc">Critical for identifying which AI tools are safe to use in your regulated environment.</div>
+      <div class="section-note">BuyTheSell serves global investment banks under MiFID2 and other regulatory frameworks. This section helps ensure any AI recommendations are compliant and bankable.</div>
+    </div>
+    <div class="question">
+      <label class="q-label"><span class="q-num">17</span>Are there data governance or security policies restricting what tools your team can use?</label>
+      <div class="options-grid cols-2" data-q="q17" data-type="radio">
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Yes — strict restrictions</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Yes — some restrictions</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Not sure</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">No known restrictions</span></div>
+      </div>
+    </div>
+    <div class="question"><label class="q-label"><span class="q-num">18</span>Describe any known restrictions (e.g. data residency, no third-party cloud, approved vendor lists)</label><textarea id="q18" placeholder="Leave blank if unsure..."></textarea></div>
+    <div class="question">
+      <label class="q-label"><span class="q-num">19</span>Does your team handle commercially sensitive or client-confidential data daily?</label>
+      <div class="options-grid cols-2" data-q="q19" data-type="radio">
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Yes — frequently</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Yes — occasionally</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Rarely</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">No</span></div>
+      </div>
+    </div>
+    <div class="question"><label class="q-label"><span class="q-num">20</span>What type of sensitive data is involved in your workflows?</label><textarea id="q20" placeholder="e.g. bank client names, analyst schedules, meeting details, pricing information..."></textarea></div>
+    <div class="question">
+      <label class="q-label"><span class="q-num">21</span>Would your investment bank clients need to approve AI tools that touch their data?</label>
+      <div class="options-grid cols-2" data-q="q21" data-type="radio">
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Yes, definitely</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Possibly</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">Not sure</span></div>
+        <div class="opt-item opt-radio"><input type="radio"><div class="opt-check"></div><span class="opt-label">No</span></div>
+      </div>
+    </div>
+    <div class="question"><label class="q-label"><span class="q-num">22</span>Are there any AI tools already approved within your organisation or by bank clients?</label><textarea id="q22" placeholder="e.g. Microsoft Copilot via Azure, ChatGPT Enterprise, internal approved tools..."></textarea></div>
+    <div class="nav-row"><button class="btn btn-secondary" onclick="goSection(2)">← Back</button><button class="btn btn-primary" onclick="goSection(4)">Next: Goals →</button></div>
+  </div>
+
+  <!-- S5: Goals -->
+  <div class="section" id="sec-4">
+    <div class="section-header">
+      <div class="section-number">Section 5 of 5</div>
+      <div class="section-title">Goals & Priorities</div>
+      <div class="section-desc">The final section. This shapes exactly what we focus on in the session.</div>
+    </div>
+    <div class="question"><label class="q-label"><span class="q-num">23</span>What does success look like 3 months after adopting AI?</label><textarea id="q23" placeholder="e.g. '20% less time on event coordination', 'onboarding docs for all key roles', 'zero knowledge single-points-of-failure'..."></textarea></div>
+    <div class="question">
+      <label class="q-label"><span class="q-num">24</span>What's your biggest concern about introducing AI at BuyTheSell? — select all that apply</label>
+      <div class="options-grid" data-q="q24" data-type="checkbox">
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Data security / privacy</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Staff resistance to change</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Compliance & regulatory risk</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Cost of tools / implementation</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Accuracy / reliability of AI</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Don't know where to start</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Vendor lock-in</span></div>
+        <div class="opt-item"><input type="checkbox"><div class="opt-check"></div><span class="opt-label">Other</span></div>
+      </div>
+    </div>
+    <div class="question">
+      <label class="q-label"><span class="q-num">25</span>Rank these AI use cases by priority — drag to reorder (1 = highest priority)</label>
+      <div class="rank-list" id="rank-list">
+        <div class="rank-item" draggable="true" data-val="Automating repetitive internal workflows"><span class="rank-handle">⠿</span><div class="rank-badge">1</div><span class="rank-text">Automating repetitive internal workflows (scheduling, data entry, reporting)</span></div>
+        <div class="rank-item" draggable="true" data-val="Capturing & documenting institutional knowledge"><span class="rank-handle">⠿</span><div class="rank-badge">2</div><span class="rank-text">Capturing & documenting institutional knowledge (SOPs, process guides)</span></div>
+        <div class="rank-item" draggable="true" data-val="AI-assisted client communication"><span class="rank-handle">⠿</span><div class="rank-badge">3</div><span class="rank-text">AI-assisted client communication (drafting emails, summaries, follow-ups)</span></div>
+        <div class="rank-item" draggable="true" data-val="Meeting transcription & action items"><span class="rank-handle">⠿</span><div class="rank-badge">4</div><span class="rank-text">Meeting transcription & action item extraction</span></div>
+        <div class="rank-item" draggable="true" data-val="AI analytics & insights from event data"><span class="rank-handle">⠿</span><div class="rank-badge">5</div><span class="rank-text">AI-enhanced analytics & insights from event data</span></div>
+        <div class="rank-item" draggable="true" data-val="Internal AI knowledge assistant / chatbot"><span class="rank-handle">⠿</span><div class="rank-badge">6</div><span class="rank-text">Building an internal AI knowledge assistant / chatbot</span></div>
+        <div class="rank-item" draggable="true" data-val="Team training on AI tools"><span class="rank-handle">⠿</span><div class="rank-badge">7</div><span class="rank-text">Team training on AI tools for day-to-day use</span></div>
+      </div>
+    </div>
+    <div class="question"><label class="q-label"><span class="q-num">26</span>What do you specifically want to walk away with from this AI session?</label><textarea id="q26" placeholder="e.g. a shortlist of safe-to-use tools, a 90-day roadmap, clarity on where to start..."></textarea></div>
+    <div class="question"><label class="q-label"><span class="q-num">27</span>Any other comments, context, or questions before we meet?</label><textarea id="q27" placeholder="Open comments — anything goes..."></textarea></div>
+    <div class="nav-row"><button class="btn btn-secondary" onclick="goSection(3)">← Back</button><button class="btn btn-gold" onclick="submitForm()">✓ Submit Survey</button></div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="success-screen">
+    <div class="success-icon">✓</div>
+    <h2>Thank you!</h2>
+    <p>Your responses have been saved. Deepshikha will review them before the session and tailor the agenda to your team's specific needs.<br><br>
+    <strong>Please submit at least 48 hours before the session.</strong><br><br>
+    Questions before we meet? Reach out anytime.</p>
+    <div class="success-brand">Prepared by <a href="https://youraiconsultant.replit.app" target="_blank">Deepshikha · youraiconsultant.replit.app</a></div>
+  </div>
+</div>
+
+<!-- DASHBOARD BUTTON -->
+<div id="dashboard-btn-wrap">
+  <button class="btn btn-secondary" onclick="toggleDashboard()" id="dash-toggle-btn">📊 View Responses Dashboard</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard-screen">
+  <div class="dash-header">
+    <div class="dash-title">Response Dashboard</div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span class="dash-count" id="dash-count">0 responses</span>
+      <button class="btn btn-secondary" style="padding:7px 14px;font-size:12px" onclick="exportCSV()">⬇ Export CSV</button>
+      <button class="btn btn-secondary" style="padding:7px 14px;font-size:12px" onclick="clearAll()">🗑 Clear All</button>
+      <button class="btn btn-secondary" style="padding:7px 14px;font-size:12px" onclick="toggleDashboard()">✕ Close</button>
+    </div>
+  </div>
+  <div id="responses-list"></div>
+</div>
+
+<!-- FOOTER -->
+<div class="site-footer">
+  Prepared by <a href="https://youraiconsultant.replit.app" target="_blank">Deepshikha · youraiconsultant.replit.app</a> &nbsp;·&nbsp; AI Strategy & Training &nbsp;·&nbsp; Strictly Confidential
+</div>
+
+<script>
+let cur = 0;
+
+function goSection(n) {
+  document.getElementById('sec-' + cur).classList.remove('active');
+  cur = n;
+  document.getElementById('sec-' + n).classList.add('active');
+  const pct = (n / 4) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.querySelectorAll('.progress-label').forEach((el, i) => {
+    el.classList.toggle('active', i === n);
+    el.classList.toggle('done', i < n);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Options
+document.querySelectorAll('.options-grid').forEach(grid => {
+  const isRadio = grid.dataset.type === 'radio';
+  grid.querySelectorAll('.opt-item').forEach(item => {
+    item.addEventListener('click', () => {
+      if (isRadio) grid.querySelectorAll('.opt-item').forEach(i => i.classList.remove('selected'));
+      item.classList.toggle('selected');
+    });
+  });
+});
+
+// Rating
+document.querySelectorAll('.rating-row').forEach(row => {
+  row.querySelectorAll('.rating-item').forEach(item => {
+    item.addEventListener('click', () => {
+      row.querySelectorAll('.rating-item').forEach(i => i.classList.remove('selected'));
+      item.classList.add('selected');
+    });
+  });
+});
+
+// Drag ranking
+let dragSrc = null;
+const rl = document.getElementById('rank-list');
+rl.querySelectorAll('.rank-item').forEach(item => {
+  item.addEventListener('dragstart', e => { dragSrc = item; item.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; });
+  item.addEventListener('dragend', () => { item.classList.remove('dragging'); rl.querySelectorAll('.rank-item').forEach((it, i) => it.querySelector('.rank-badge').textContent = i + 1); });
+  item.addEventListener('dragover', e => {
+    e.preventDefault();
+    const mid = item.getBoundingClientRect().top + item.getBoundingClientRect().height / 2;
+    rl.insertBefore(dragSrc, e.clientY < mid ? item : item.nextSibling);
+  });
+});
+
+function collect() {
+  const d = {};
+  ['q1','q2','q6','q7','q8','q11','q13','q15','q18','q20','q22','q23','q26','q27'].forEach(id => { const el = document.getElementById(id); if(el) d[id] = el.value.trim(); });
+  document.querySelectorAll('.options-grid').forEach(g => {
+    const q = g.dataset.q, radio = g.dataset.type === 'radio';
+    d[q] = radio ? (g.querySelector('.opt-item.selected')?.querySelector('.opt-label').textContent || '') : [...g.querySelectorAll('.opt-item.selected')].map(i => i.querySelector('.opt-label').textContent);
+  });
+  document.querySelectorAll('.rating-row').forEach(r => { d[r.dataset.q] = r.querySelector('.rating-item.selected')?.dataset.val || ''; });
+  d.q25_ranking = [...rl.querySelectorAll('.rank-item')].map(i => i.dataset.val);
+  d.submitted_at = new Date().toLocaleString('en-SG', { timeZone: 'Asia/Singapore' });
+  return d;
+}
+
+function submitForm() {
+  const d = collect();
+  if (!d.q1) { alert('Please enter your name before submitting.'); goSection(0); return; }
+  const all = JSON.parse(localStorage.getItem('bts_responses') || '[]');
+  all.push(d);
+  localStorage.setItem('bts_responses', JSON.stringify(all));
+  document.getElementById('form-area').style.display = 'none';
+  document.querySelector('.progress-wrap').style.display = 'none';
+  document.getElementById('success-screen').style.display = 'block';
+  document.getElementById('dashboard-btn-wrap').style.display = 'block';
+}
+
+function toggleDashboard() {
+  const ds = document.getElementById('dashboard-screen');
+  const btn = document.getElementById('dash-toggle-btn');
+  const open = ds.style.display === 'block';
+  ds.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? '📊 View Responses Dashboard' : '✕ Close Dashboard';
+  if (!open) renderDash();
+}
+
+function renderDash() {
+  const all = JSON.parse(localStorage.getItem('bts_responses') || '[]');
+  document.getElementById('dash-count').textContent = all.length + (all.length === 1 ? ' response' : ' responses');
+  const list = document.getElementById('responses-list');
+  list.innerHTML = '';
+  if (!all.length) { list.innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px">No responses yet.</p>'; return; }
+  const t = v => v || '—';
+  const tags = a => (a||[]).map(x=>`<span class="resp-tag">${x}</span>`).join('') || '—';
+  all.slice().reverse().forEach(r => {
+    const c = document.createElement('div');
+    c.className = 'resp-card';
+    c.innerHTML = `
+      <div class="resp-card-header"><div class="resp-name">${t(r.q1)} — ${t(r.q2)}</div><div class="resp-time">${t(r.submitted_at)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Office</div><div class="resp-field-value">${t(r.q3)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Tenure</div><div class="resp-field-value">${t(r.q4)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Responsibilities</div><div class="resp-field-value">${tags(r.q5)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Top 3 time-consuming tasks</div><div class="resp-field-value">${t(r.q6)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Repetitive manual tasks</div><div class="resp-field-value">${t(r.q7)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Knowledge silos</div><div class="resp-field-value">${t(r.q8)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">When key person absent</div><div class="resp-field-value">${t(r.q9)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Documentation methods</div><div class="resp-field-value">${tags(r.q10)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Biggest AI opportunity gap</div><div class="resp-field-value">${t(r.q11)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Tools used</div><div class="resp-field-value">${tags(r.q12)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Other tools</div><div class="resp-field-value">${t(r.q13)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Prior AI experience</div><div class="resp-field-value">${t(r.q14)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">AI tools tried</div><div class="resp-field-value">${t(r.q15)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Tech comfort (1–5)</div><div class="resp-field-value">${t(r.q16)} / 5</div></div>
+      <div class="resp-field"><div class="resp-field-label">Data restrictions</div><div class="resp-field-value">${t(r.q17)} — ${t(r.q18)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Sensitive data</div><div class="resp-field-value">${t(r.q19)} — ${t(r.q20)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Bank client AI approval needed</div><div class="resp-field-value">${t(r.q21)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Already-approved AI tools</div><div class="resp-field-value">${t(r.q22)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Success in 3 months</div><div class="resp-field-value">${t(r.q23)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Top concerns</div><div class="resp-field-value">${tags(r.q24)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Priority ranking</div><div class="resp-field-value">${(r.q25_ranking||[]).map((x,i)=>`<span class="resp-tag">${i+1}. ${x}</span>`).join('')||'—'}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Session goals</div><div class="resp-field-value">${t(r.q26)}</div></div>
+      <div class="resp-field"><div class="resp-field-label">Other comments</div><div class="resp-field-value">${t(r.q27)}</div></div>
+    `;
+    list.appendChild(c);
+  });
+}
+
+function clearAll() {
+  if (confirm('Delete all saved responses? This cannot be undone.')) { localStorage.removeItem('bts_responses'); renderDash(); }
+}
+
+function exportCSV() {
+  const all = JSON.parse(localStorage.getItem('bts_responses') || '[]');
+  if (!all.length) return alert('No responses to export yet.');
+  const headers = Object.keys(all[0]);
+  const rows = all.map(r => headers.map(h => { const v = r[h]; return '"' + (Array.isArray(v) ? v.join('; ') : (v||'')).replace(/"/g,'""') + '"'; }).join(','));
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent([headers.join(','), ...rows].join('\n'));
+  a.download = 'BuyTheSell_Survey_' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click();
+}
+
+if (JSON.parse(localStorage.getItem('bts_responses') || '[]').length > 0) {
+  document.getElementById('dashboard-btn-wrap').style.display = 'block';
+}
+</script>
+</body>
+</html>
